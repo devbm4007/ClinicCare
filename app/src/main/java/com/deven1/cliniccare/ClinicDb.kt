@@ -29,16 +29,17 @@ data class Doctor(
 )
 
 // ---- APPOINTMENT entity (yahi tooti thi — ab sahi!) ----
+//default value bhi dena hai firebase k liye
 @Entity(tableName = "appointments")
 data class Appointment(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val patientName: String,
-    val doctorId: Int,
-    val date: String,
-    val time: String,
-    val durationMinutes: Int,
-    val totalPrice: Int,
-    val status: String
+    val patientName: String = "",
+    val doctorId: Int = 0,
+    val date: String = "",
+    val time: String = "",
+    val durationMinutes: Int = 0,
+    val totalPrice: Int = 0,
+    val status: String = "BOOKED"
 )
 
 // ---- RECORD entity (V2) ----

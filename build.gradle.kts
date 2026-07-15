@@ -15,4 +15,8 @@ plugins {
     // apply false = "sab modules ko pata ho ye available hai,
     //                par chale sirf wahan jahan explicitly bola jaye"
     alias(libs.plugins.ksp) apply false
+ //firebase
+    id("com.google.gms.google-services") version "4.4.2" apply false
+
+
 }

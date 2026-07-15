@@ -1,14 +1,15 @@
 // ============================================================
-//  build.gradle.kts (MODULE :app) — ClinicCare V3 🏥🤖
+//  build.gradle.kts (MODULE :app) — ClinicCare 🏥🤖☁️
 // ============================================================
 
-// 🆕 V3: Properties class ke liye — SABSE PEHLI line!
 import java.util.Properties
 
 plugins {
+    // Module mein plugins APPLY hote hain (bina apply false!)
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.ksp)                  // Room ka code generator
+    alias(libs.plugins.ksp)
+    id("com.google.gms.google-services")    // 🆕 Firebase
 }
 
 android {
@@ -24,8 +25,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // 🆕 V3: GEMINI key ko local.properties se utha kar
-        // BuildConfig.GEMINI_API_KEY banao (key code se bahar = surakshit!)
+        // V3: GEMINI key local.properties se
         val properties = Properties()
         properties.load(project.rootProject.file("local.properties").inputStream())
         buildConfigField("String", "GEMINI_API_KEY",
@@ -47,7 +47,7 @@ android {
 
     buildFeatures {
         compose = true
-        buildConfig = true    // 🆕 V3: iske bina BuildConfig banta hi nahi!
+        buildConfig = true
     }
 }
 
@@ -56,7 +56,6 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.material.icons.core)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
@@ -65,23 +64,27 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // Icons (➕ waghera) — Icons.Filled.Add isi se aata hai
+    // Icons (➕ FAB)
     implementation("androidx.compose.material:material-icons-core:1.7.8")
 
     // -- Navigation + ViewModel --
     implementation("androidx.navigation:navigation-compose:2.8.9")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0")
 
-    // -- Room database (teeno same version!) --
+    // -- Room database --
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")
 
-    // 🆕 V3: Internet + JSON — Gemini AI ke liye
+    // -- V3: Gemini AI (internet + JSON) --
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 
-    // -- Testing (template) --
+    // 🆕 Firebase — Realtime Database (BOM + database)
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-database-ktx")
+
+    // -- Testing --
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

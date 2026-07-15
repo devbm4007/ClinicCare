@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1005868780765",
+    "project_id": "cliniccare-4cfb3",
+    "storage_bucket": "cliniccare-4cfb3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1005868780765:android:171b46e8e82eb05e235f34",
+        "android_client_info": {
+          "package_name": "com.deven1.cliniccare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaBQBda1FEvn-SdwjldiPDp2gSqkALTzc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

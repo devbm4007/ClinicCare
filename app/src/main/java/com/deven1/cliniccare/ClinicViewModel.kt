@@ -10,17 +10,14 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 
 /**
- * ============================================================
- * CLINIC VIEWMODEL — app ka DIMAAG 🧠 | V3: AI ke saath 🤖
- * ============================================================
- * "Button neeche, khabar upar, kaam malik karega!"
+ * CLINIC VIEWMODEL — app ka DIMAAG 🧠
+ * V3: AI 🤖 | V4 L2: appointments cloud par ☁️
  */
 class ClinicViewModel(application: Application) : AndroidViewModel(application) {
 
-    // Database ka naukar (DAO)
     private val dao = ClinicDb.get(application).appointmentDao()
 
-    // ---- Sample doctors (EK hi init!) ----
+    // ---- Sample doctors (Room par hi) ----
     init {
         viewModelScope.launch {
             dao.addDoctor(Doctor(1, "Dr. Sharma", "Cardiologist", 500))
@@ -29,30 +26,26 @@ class ClinicViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    // ---- Zinda dharayein (Flow 🚰) ----
-    val appointments = dao.getAllAppointments()
+    // ---- Flows ----
+    // 🆕 V4 L2: appointments CLOUD se, doctors+records Room se
+    val appointments = FirebaseRepo.getAppointments()
     val doctors = dao.getAllDoctors()
     val records = dao.getAllRecords()
 
-    // ---- APPOINTMENTS ----
+    // ---- APPOINTMENTS (ab Firebase!) ----
     fun bookAppointment(appointment: Appointment) {
-        viewModelScope.launch { dao.addAppointment(appointment) }
+        FirebaseRepo.saveAppointment(appointment)
     }
 
-    // Soft delete — record zinda, sirf chhupta hai (Deven ka design 😎)
     fun deleteAppointment(appointment: Appointment) {
-        viewModelScope.launch {
-            dao.updateAppointment(appointment.copy(status = "DELETED"))
-        }
+        FirebaseRepo.updateAppointment(appointment.copy(status = "DELETED"))
     }
 
     fun cancelAppointment(appointment: Appointment) {
-        viewModelScope.launch {
-            dao.updateAppointment(appointment.copy(status = "CANCELLED"))
-        }
+        FirebaseRepo.updateAppointment(appointment.copy(status = "CANCELLED"))
     }
 
-    // ---- RECORDS (V2) ----
+    // ---- RECORDS (Room par) ----
     fun addRecord(record: MedicalRecord) {
         viewModelScope.launch { dao.addRecord(record) }
     }
@@ -61,15 +54,12 @@ class ClinicViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { dao.deleteRecord(record) }
     }
 
-    // ---- 🆕 V3: AI ANALYSIS ----
-    // AI ka jawab (null = abhi kuch nahi) + loading switch
+    // ---- V3: AI ANALYSIS ----
     var aiResult by mutableStateOf<String?>(null)
         private set
     var aiLoading by mutableStateOf(false)
         private set
 
-    // Record ke notes Gemini ko bhejo, jawab aiResult mein
-    // Wahi Loading/Error/Success pattern — Movie Explorer wala!
     fun analyzeRecord(record: MedicalRecord) {
         viewModelScope.launch {
             aiLoading = true
@@ -77,12 +67,11 @@ class ClinicViewModel(application: Application) : AndroidViewModel(application) 
             try {
                 aiResult = GeminiService.analyzeRecord(record.type, record.notes)
             } catch (e: Exception) {
-                aiResult = "Kuch gadbad: ${e.message}"   // net/key issue yahan dikhega
+                aiResult = "Kuch gadbad: ${e.message}"
             }
             aiLoading = false
         }
     }
 
-    // Popup band karne par jawab saaf karo
     fun clearAiResult() { aiResult = null }
 }
